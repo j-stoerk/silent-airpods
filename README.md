@@ -2,7 +2,7 @@
 
 > **This repo is based on [cleb0x/silentpods](https://github.com/cleb0x/silentpods)** (MIT). Changes here:
 > - A phrase can start Liked Songs in the Spotify desktop app: `Spiele Lieblingssongs auf Spotify => {spotify:liked}`
-> - German starter phrases and a German training guide: **[TRAINING.md](TRAINING.md)**
+> - Starts with just that one phrase (10 takes + 10 mouth closed). German step-by-step guide: **[TRAINING.md](TRAINING.md)**
 > - The simulated iPhone sends real timestamps, so `tools/selftest.py` no longer loses takes
 > - The iPhone app is built only on demand (*Actions › Build iPhone app › Run workflow*)
 

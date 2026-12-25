@@ -1,64 +1,54 @@
-# Training: Schritt für Schritt
+# MVP: ein lautloser Befehl für Spotify
 
-Ziel: Du bewegst den Mund lautlos zu „Spiele Lieblingssongs auf Spotify“, und Spotify startet am PC deine Lieblingssongs.
+Ziel: Taste halten, lautlos „Spiele Lieblingssongs auf Spotify“ sprechen, loslassen, und die Lieblingssongs laufen.
 
-## A. Einmalig vorbereiten
+## 1. App aufs iPhone bringen (einmalig)
 
-1. **WLAN auf „Privat“ stellen** (nur zu Hause): Windows-Einstellungen › Netzwerk und Internet › WLAN › Eigenschaften deines Netzes › *Privates Netzwerk*. iPhone und PC müssen im selben WLAN sein.
-2. **iTunes und iCloud** installieren, und zwar die Versionen von Apples Website, nicht die aus dem Microsoft Store. Die Links stehen in der [Sideloadly-FAQ](https://sideloadly.io/faq.html).
-3. **Sideloadly** von [sideloadly.io](https://sideloadly.io) installieren.
-4. **App-Datei holen:** in diesem Repo *Actions › Build iPhone app › Run workflow*. Nach dem Bau liegt `SilentPods.ipa` unter *Releases*.
-5. **Aufs iPhone laden:** iPhone per Kabel anschließen und *Vertrauen* tippen. `SilentPods.ipa` in Sideloadly ziehen, Apple-ID eintragen, *Start*. Am besten eine separate Apple-ID verwenden.
-6. **Am iPhone freigeben:**
+1. Installieren, in dieser Reihenfolge: [iTunes](https://www.apple.com/itunes/download/win64), iCloud für Windows (Link auf [sideloadly.io](https://sideloadly.io), **nicht** aus dem Microsoft Store), dann [Sideloadly](https://sideloadly.io).
+2. [SilentPods.ipa](https://github.com/cleb0x/silentpods/releases/download/latest/SilentPods.ipa) herunterladen.
+3. iPhone per Kabel anschließen, *Vertrauen* tippen. Die Datei in Sideloadly ziehen, Apple-ID eintragen (am besten eine separate), *Start*.
+4. Am iPhone:
    - Einstellungen › Allgemein › VPN & Geräteverwaltung › deiner Apple-ID vertrauen
-   - Einstellungen › Datenschutz & Sicherheit › Entwicklermodus einschalten, iPhone neu starten, bestätigen
-   - SilentPods öffnen und *Bewegung & Fitness* sowie *Lokales Netzwerk* erlauben
+   - Einstellungen › Datenschutz & Sicherheit › Entwicklermodus einschalten, neu starten, bestätigen
 
-## B. Verbinden
+## 2. Verbinden
 
-1. SilentPods am PC starten. Fragt die Firewall, nur *Private Netzwerke* erlauben.
-2. **Einen** AirPod einsetzen, ab jetzt immer im selben Ohr. Den anderen ins Case legen.
-3. SilentPods am iPhone öffnen und offen lassen. Beide Seiten sollten grün werden. Falls nicht, mit der iPhone-Kamera den QR-Code am PC scannen.
+1. WLAN am PC auf *Privates Netzwerk* stellen (nur zu Hause). iPhone und PC im selben WLAN.
+2. SilentPods am PC starten. Bei der Firewall-Frage nur *Private Netzwerke* erlauben.
+3. **Einen** AirPod einsetzen, SilentPods am iPhone öffnen, *Bewegung* und *Lokales Netzwerk* erlauben. Die App offen lassen.
+4. Beide Seiten grün? Falls nicht, mit der iPhone-Kamera den QR-Code am PC scannen.
 
-## C. Trainieren (Tab „2. Train“)
-
-Vorbereitet sind vier Phrasen mit unterschiedlichem Rhythmus: *Spiele Lieblingssongs auf Spotify*, *ja bitte*, *nein vielen Dank*, *stopp*. Die drei kurzen helfen dem Programm, deinen Befehl von anderen Mundbewegungen zu unterscheiden.
+## 3. Trainieren: 20 Aufnahmen (Tab „2. Train“)
 
 1. Kopf anlehnen und ruhig halten.
-2. **Leertaste drücken und halten**, einen Moment warten.
-3. Die angezeigte Phrase lautlos und etwas deutlicher als normal sprechen, immer gleich schnell.
-4. Einen Moment warten, **loslassen**, eine halbe Sekunde Pause machen. Wer sofort wieder drückt, verliert die nächste Aufnahme.
-5. Bei *Keep your mouth closed and still* den Mund geschlossen und still halten, nicht schlucken.
-6. Verpatzt? *Undo last take* und wiederholen.
+2. **Leertaste halten**, kurz warten, lautlos und deutlich sprechen, kurz warten, **loslassen**.
+3. Eine halbe Sekunde Pause, dann die nächste Aufnahme.
+4. Bei *Keep your mouth closed and still*: genauso halten, Mund geschlossen, nicht schlucken.
 
-Eine Runde sind 15 Aufnahmen je Phrase plus 15-mal „Mund geschlossen“, zusammen 75.
+Das sind 10-mal der Befehl und 10-mal „Mund geschlossen“. Verpatzt? *Undo last take*.
 
-**Zweite Runde:** AirPod herausnehmen, wieder einsetzen, *Start next session*, noch einmal 75. Eine weitere Runde an einem anderen Tag hilft am meisten.
+## 4. Ausprobieren (Tab „3. Use“)
 
-## D. Ehrlich testen (Tab „3. Use“)
+1. **Rechte Strg-Taste halten**, Befehl lautlos sprechen, loslassen. Ohne rechte Strg-Taste F8 oder F9 wählen.
+2. 10 Versuche machen und Treffer zählen.
+3. Dann 10-mal etwas anderes sprechen, zum Beispiel „nein vielen Dank“. Spotify darf dabei nicht starten.
 
-Der Prozentwert im Trainings-Tab ist zu optimistisch, denn er vergleicht nur deine eigenen Aufnahmen miteinander. Deshalb:
+| Ergebnis | Was tun |
+|---|---|
+| Mindestens 8 Treffer, höchstens 1 Fehlstart | MVP geschafft |
+| Oft *not sure* | AirPod neu einsetzen, *Start next session*, noch 20 Aufnahmen |
+| Spotify startet bei anderen Phrasen | *How sure before typing* höher stellen oder eine zweite Phrase als Gegenbeispiel trainieren |
 
-1. Den Haken bei *Type recognised phrases…* **entfernen**, dann wird nichts getippt und nichts gestartet.
-2. **Rechte Strg-Taste halten**, Phrase lautlos sprechen, loslassen. Jede Phrase 5-mal, also 20 Versuche.
-3. Treffer zählen. Ab etwa 16 von 20 lohnt es sich weiterzumachen, sonst erst eine weitere Runde trainieren.
+## Später ausbauen
 
-Gibt es keine rechte Strg-Taste, im selben Tab F8 oder F9 wählen.
-
-## E. Benutzen
-
-1. Den Haken wieder setzen und den Tab „3. Use“ offen lassen. Das Fenster darf im Hintergrund liegen.
-2. Rechte Strg-Taste halten, lautlos „Spiele Lieblingssongs auf Spotify“ sprechen, loslassen.
-3. Startet Spotify ungewollt, *How sure before typing* höher stellen. Kommt oft *not sure*, etwas niedriger stellen.
-
-## Eigene Kommandos
-
-*Edit list…* im Trainings-Tab, eine Phrase pro Zeile:
+*Edit list…* im Trainings-Tab, eine Phrase pro Zeile. Phrasen mit unterschiedlicher Silbenzahl lassen sich am besten unterscheiden:
 
 ```
 Spiele Lieblingssongs auf Spotify => {spotify:liked}
 neue Zeile => {enter}
-Grußformel => Mit freundlichen Grüßen
+nein vielen Dank
 ```
+
+Der Prozentwert im Trainings-Tab ist eher zu optimistisch, weil er nur deine eigenen Aufnahmen miteinander vergleicht. Mehr Runden an verschiedenen Tagen helfen am meisten.
 
 Trainingsdaten und Einstellungen liegen nur auf deinem PC in `%APPDATA%\SilentPods` und gehören nicht in dieses Repo.

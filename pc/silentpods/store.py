@@ -13,10 +13,10 @@ TAKES = DIR / "takes.json"
 SETTINGS = DIR / "settings.json"
 
 DEFAULT_SETTINGS = {
-    "words": ["Spiele Lieblingssongs auf Spotify", "ja bitte", "nein vielen Dank", "stopp"],
+    "words": ["Spiele Lieblingssongs auf Spotify"],
     # phrase -> text to type instead of the phrase itself, or an action (see actions.py)
     "outputs": {"Spiele Lieblingssongs auf Spotify": "{spotify:liked}"},
-    "takes_per_word": 15,
+    "takes_per_word": 10,
     "type_words": True,
     "trigger": "hotkey",  # hotkey | phone | auto
     "hotkey": "Right Ctrl",
