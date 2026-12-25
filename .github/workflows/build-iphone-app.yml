@@ -1,9 +1,7 @@
 name: Build iPhone app
 
+# Only on demand (Actions tab > Build iPhone app > Run workflow), so a push never publishes a release by itself.
 on:
-  push:
-    branches: [main]
-    paths: ["ios/**", ".github/workflows/build-iphone-app.yml"]
   workflow_dispatch:
 
 permissions:

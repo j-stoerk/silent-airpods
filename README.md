@@ -1,5 +1,11 @@
 # SilentPods
 
+> **This repo is based on [cleb0x/silentpods](https://github.com/cleb0x/silentpods)** (MIT). Changes here:
+> - A phrase can start Liked Songs in the Spotify desktop app: `Spiele Lieblingssongs auf Spotify => {spotify:liked}`
+> - German starter phrases and a German training guide: **[TRAINING.md](TRAINING.md)**
+> - The simulated iPhone sends real timestamps, so `tools/selftest.py` no longer loses takes
+> - The iPhone app is built only on demand (*Actions › Build iPhone app › Run workflow*)
+
 Type on a Windows PC by **silently mouthing phrases** while wearing an AirPod.
 
 The AirPods motion sensor feels your jaw move. The **SilentPods iPhone app** reads that sensor and sends it over
@@ -32,7 +38,8 @@ Apps from outside the App Store are installed with **Sideloadly**, a free Window
    Sideloadly's FAQ has the right download links: https://sideloadly.io/faq
 2. **Install Sideloadly** from https://sideloadly.io
 3. **Download the app file:**
-   **[SilentPods.ipa](https://github.com/cleb0x/silentpods/releases/download/latest/SilentPods.ipa)** (from this repo's Releases page).
+   **[SilentPods.ipa](https://github.com/cleb0x/silentpods/releases/download/latest/SilentPods.ipa)** (the original
+   project's build), or build your own under *Actions* and take it from this repo's Releases page.
 4. Plug the iPhone into the PC with the cable. On the iPhone, tap **Trust** and enter your passcode.
 5. Open Sideloadly. Drag **SilentPods.ipa** onto it, type your **Apple ID** email, click **Start**, and enter
    your Apple ID password when Sideloadly asks. It goes straight to Apple to sign the app.

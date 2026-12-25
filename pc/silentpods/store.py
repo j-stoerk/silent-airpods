@@ -13,8 +13,9 @@ TAKES = DIR / "takes.json"
 SETTINGS = DIR / "settings.json"
 
 DEFAULT_SETTINGS = {
-    "words": ["yes please", "no thank you", "next one", "go back", "play my music", "stop"],
-    "outputs": {},  # phrase -> text to type instead of the phrase itself
+    "words": ["Spiele Lieblingssongs auf Spotify", "ja bitte", "nein vielen Dank", "stopp"],
+    # phrase -> text to type instead of the phrase itself, or an action (see actions.py)
+    "outputs": {"Spiele Lieblingssongs auf Spotify": "{spotify:liked}"},
     "takes_per_word": 15,
     "type_words": True,
     "trigger": "hotkey",  # hotkey | phone | auto

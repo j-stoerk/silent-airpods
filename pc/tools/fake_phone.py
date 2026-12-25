@@ -46,12 +46,13 @@ class FakePhone:
     def _stream(self) -> None:
         dt = 1.0 / self.rate
         next_hello = 0.0
+        next_sample = time.perf_counter()
         while self.running:
             now = time.monotonic()
             if now >= next_hello:
                 self.send({"type": "hello", "device": "Fake iPhone", "airpods": True})
                 next_hello = now + 1.0
-            self.t += dt
+            self.t = time.perf_counter()  # real time, like the iPhone's sensor timestamps
             n = lambda: self.rng.gauss(0, 0.004)  # noqa: E731
             acc, rot = [n(), n(), n()], [n() * 5, n() * 5, n() * 5]
             if self.word in WORDS:
@@ -65,7 +66,8 @@ class FakePhone:
                             rot[k] += 0.25 * env * math.cos(2 * math.pi * f * u + ph)
             self.send({"type": "m", "t": self.t, "acc": acc, "rot": rot, "att": [0.0, 0.0, 0.0],
                        "q": [0, 0, 0, 1], "loc": "left"})
-            time.sleep(dt)
+            next_sample += dt
+            time.sleep(max(0.0, next_sample - time.perf_counter()))
 
     def _listen(self) -> None:
         while self.running:

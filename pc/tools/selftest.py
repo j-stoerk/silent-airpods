@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from silentpods import store  # noqa: E402
+from silentpods import actions, keyboard_io, store  # noqa: E402
 
 tmp = Path(tempfile.mkdtemp(prefix="silentpods-test-"))
 store.DIR, store.TAKES, store.SETTINGS = tmp, tmp / "takes.json", tmp / "settings.json"
@@ -68,6 +68,9 @@ def main() -> None:
     app = App(root, link)
     app.settings["words"] = list(WORDS_USED)
     app.settings["takes_per_word"] = 5
+    played: list[str] = []
+    keyboard_io.type_text = lambda text: played.append(f"typed {text}") or True  # never type into real windows
+    actions.ACTIONS["{spotify:liked}"] = lambda: played.append("liked")  # don't start real music in the test
     app.type_var.set(False)  # don't type into whatever window has focus during the test
     app.current_word = None
     app._pick_next_word()
@@ -107,6 +110,14 @@ def main() -> None:
         result["spoken"] = spoken
         result["transcript"] = [w for w in app.transcript.get("1.0", "end").split() if w in WORDS]
         result["raw_transcript"] = app.transcript.get("1.0", "end").strip()
+        # A phrase whose output is an action runs the action instead of typing.
+        app.settings["outputs"] = {"back": "{spotify:liked}"}
+        root.after(0, lambda: app.type_var.set(True))
+        time.sleep(0.2)
+        phone.mouth("back")
+        time.sleep(0.6)
+        root.after(0, lambda: app.type_var.set(False))
+        result["action"] = (result["preds"].pop(), list(played))
         result["lasts"] = [s.get("last") for s in phone.statuses if s.get("last")]
         root.after(0, root.quit)
 
@@ -128,6 +139,9 @@ def main() -> None:
     check(all(s == w for s, w in typed), f"no wrong phrase typed: {typed}")
     check(len(typed) >= 5, f"typed {len(typed)}/{len(spoken)} phrases confidently")
     check(len(result.get("lasts", [])) >= 1, "phone receives the recognised word")
+    action_pred, played_now = result.get("action", (None, []))
+    check(action_pred is not None and action_pred.word == "back" and action_pred.accepted and played_now == ["liked"],
+          f"a phrase can start an action instead of typing: {played_now}")
 
     from silentpods.recognizer import evaluate
 

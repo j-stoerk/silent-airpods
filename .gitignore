@@ -6,3 +6,6 @@ ios/*.xcodeproj/
 ios/SilentPods/Info.plist
 ios/Payload/
 *.ipa
+# Personal training data never belongs in the repo
+takes.json
+settings.json

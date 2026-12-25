@@ -14,7 +14,7 @@ import tkinter as tk
 from collections import Counter
 from tkinter import messagebox, ttk
 
-from . import keyboard_io, store
+from . import actions, keyboard_io, store
 from .network import PhoneLink
 from .recognizer import NONE, Model, Segmenter, SelfTest, Take
 
@@ -192,7 +192,7 @@ class App:
         add.columnconfigure(1, weight=1)
         self.new_word.bind("<Return>", lambda e: self._add_word())
         self.new_output.bind("<Return>", lambda e: self._add_word())
-        ttk.Label(left, text="Types: optional. Leave empty to type the phrase.\n{enter}, {tab}, {backspace} press keys.",
+        ttk.Label(left, text="Types: optional. Leave empty to type the phrase.\n{enter}, {tab}, {backspace} press keys.\n{spotify:liked} plays your Liked Songs.",
                   foreground=GREY, font=("Segoe UI", 8)).pack(anchor="w", pady=(2, 4))
         btns = ttk.Frame(left)
         btns.pack(fill="x")
@@ -309,6 +309,8 @@ class App:
                 kind, value = self.ui_events.get_nowait()
                 if kind == "key":
                     self._hold(bool(value), source="hotkey")
+                elif kind == "action_error":
+                    self._show_action_error(str(value))
         except queue.Empty:
             pass
 
@@ -520,6 +522,7 @@ class App:
         ttk.Label(win, padding=(10, 8), wraplength=490, justify="left", text=(
             "One phrase per line. To type something else, write:  phrase => text\n"
             "Keys: {enter} {tab} {backspace} {space}.  Example:  new line => {enter}\n"
+            "{spotify:liked} plays your Liked Songs in Spotify.\n"
             "(mouth closed) is always included.")).pack(anchor="w")
         box = tk.Text(win, font=("Segoe UI", 11), wrap="none", undo=True)
         box.pack(fill="both", expand=True, padx=10)
@@ -698,10 +701,19 @@ class App:
             self.link.set_status(last=p.word, lastOk=True)
             if self.type_var.get():
                 out = self.settings["outputs"].get(p.word) or p.word
-                keyboard_io.type_text(out if "{" in out else out + " ")
+                if actions.is_action(out):
+                    actions.run(out, lambda msg: self.ui_events.put(("action_error", msg)))
+                else:
+                    keyboard_io.type_text(out if "{" in out else out + " ")
         else:
             self.transcript.insert("end", f"(not sure: {p.word}? {p.confidence:.0%}) ", "unsure")
             self.link.set_status(last=f"{p.word}?", lastOk=False)
+        self.transcript.see("end")
+        self.transcript.configure(state="disabled")
+
+    def _show_action_error(self, message: str) -> None:
+        self.transcript.configure(state="normal")
+        self.transcript.insert("end", f"({message}) ", "unsure")
         self.transcript.see("end")
         self.transcript.configure(state="disabled")
 
