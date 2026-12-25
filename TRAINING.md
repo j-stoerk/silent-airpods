@@ -1,54 +1,75 @@
-# MVP: ein lautloser Befehl für Spotify
+# SilentPods einrichten, trainieren, benutzen
 
-Ziel: Taste halten, lautlos „Spiele Lieblingssongs auf Spotify“ sprechen, loslassen, und die Lieblingssongs laufen.
+## 1. App aufspielen
 
-## 1. App aufs iPhone bringen (einmalig)
+1. Die neue `SilentPods.ipa` in Sideloadly ziehen und mit **derselben Apple-ID wie beim ersten Mal** auf *Start*
+   klicken. Sie ersetzt die alte App. iPhone per Kabel verbinden.
+2. SilentPods öffnen und *Bewegung* erlauben. Einen AirPod einsetzen, oben steht dann „Rechter AirPod verbunden“.
 
-1. Installieren, in dieser Reihenfolge: [iTunes](https://www.apple.com/itunes/download/win64), iCloud für Windows (Link auf [sideloadly.io](https://sideloadly.io), **nicht** aus dem Microsoft Store), dann [Sideloadly](https://sideloadly.io).
-2. [SilentPods.ipa](https://github.com/cleb0x/silentpods/releases/download/latest/SilentPods.ipa) herunterladen.
-3. iPhone per Kabel anschließen, *Vertrauen* tippen. Die Datei in Sideloadly ziehen, Apple-ID eintragen (am besten eine separate), *Start*.
-4. Am iPhone:
-   - Einstellungen › Allgemein › VPN & Geräteverwaltung › deiner Apple-ID vertrauen
-   - Einstellungen › Datenschutz & Sicherheit › Entwicklermodus einschalten, neu starten, bestätigen
+Mit einer kostenlosen Apple-ID läuft die App nach 7 Tagen ab. Dann einfach noch einmal aufspielen, die Aufnahmen bleiben.
 
-## 2. Verbinden
+## 2. Aufnahmen vom PC mitnehmen (nur wenn du dort schon trainiert hast)
 
-1. WLAN am PC auf *Privates Netzwerk* stellen (nur zu Hause). iPhone und PC im selben WLAN.
-2. SilentPods am PC starten. Bei der Firewall-Frage nur *Private Netzwerke* erlauben.
-3. **Einen** AirPod einsetzen, SilentPods am iPhone öffnen, *Bewegung* und *Lokales Netzwerk* erlauben. Die App offen lassen.
-4. Beide Seiten grün? Falls nicht, mit der iPhone-Kamera den QR-Code am PC scannen.
+1. iTunes öffnen, oben auf das iPhone-Symbol, links **Dateifreigabe**, dann **SilentPods**.
+2. *Datei hinzufügen* und `%APPDATA%\SilentPods\takes.json` auswählen (den Pfad so ins Fenster einfügen).
+3. SilentPods am iPhone schließen und neu öffnen. Es meldet, wie viele Aufnahmen es übernommen hat.
 
-## 3. Trainieren: 20 Aufnahmen (Tab „2. Train“)
+Unbekannte Sätze legt die App unter **Befehle** an. Dort stellst du ein, was sie tun sollen.
 
-1. Kopf anlehnen und ruhig halten.
-2. **Leertaste halten**, kurz warten, lautlos und deutlich sprechen, kurz warten, **loslassen**.
-3. Eine halbe Sekunde Pause, dann die nächste Aufnahme.
-4. Bei *Keep your mouth closed and still*: genauso halten, Mund geschlossen, nicht schlucken.
+## 3. Trainieren (Tab „Training“)
 
-Das sind 10-mal der Befehl und 10-mal „Mund geschlossen“. Verpatzt? *Undo last take*.
+1. Kopf anlehnen, immer denselben AirPod nehmen.
+2. Knopf halten, kurz warten, den angezeigten Satz lautlos und deutlich sprechen, loslassen.
+3. Bei **Mund geschlossen**: Mund zu und etwa 4 Sekunden halten.
 
-## 4. Ausprobieren (Tab „3. Use“)
+Die App wechselt selbst ab, bis jeder Satz 10 Aufnahmen hat. Darunter steht, wie viele davon sie erkennen würde.
+**Mund geschlossen ist genauso wichtig wie die Sätze**: Daran lernt die App, wann sie nichts tun soll.
 
-1. **Rechte Strg-Taste halten**, Befehl lautlos sprechen, loslassen. Ohne rechte Strg-Taste F8 oder F9 wählen.
-2. 10 Versuche machen und Treffer zählen.
-3. Dann 10-mal etwas anderes sprechen, zum Beispiel „nein vielen Dank“. Spotify darf dabei nicht starten.
+## 4. Benutzen (Tab „Benutzen“)
 
-| Ergebnis | Was tun |
+- **Knopf halten**, Satz lautlos sprechen, loslassen. Das ist am zuverlässigsten.
+- **Schalter „Sprachfunktion“**: hört ohne Knopf zu, solange die App offen ist. Nach dem Einschalten zwei Sekunden
+  stillhalten.
+- Lag sie daneben, tippe auf **Das war etwas anderes**. Der Versuch wird zur Trainingsaufnahme.
+
+Gut ist es, wenn 8 von 10 Versuchen klappen und bei 10 anderen Sätzen höchstens einmal etwas startet.
+
+## 5. Aus jeder App heraus
+
+1. Kurzbefehle-App öffnen, **+**, nach **Stumm zuhören** suchen, hinzufügen, sichern.
+2. Einstellungen › Bedienungshilfen › Tippen › **Auf Rückseite tippen** › *Doppeltippen* › diesen Kurzbefehl wählen.
+
+Zweimal hinten aufs iPhone tippen öffnet dann SilentPods, und es wartet 20 Sekunden auf einen Befehl. Bei iPhones mit
+Aktionstaste geht es auch darüber.
+
+## 6. Weitere Befehle (Tab „Befehle“, **+**)
+
+| Aktion | Beispiel |
 |---|---|
-| Mindestens 8 Treffer, höchstens 1 Fehlstart | MVP geschafft |
-| Oft *not sure* | AirPod neu einsetzen, *Start next session*, noch 20 Aufnahmen |
-| Spotify startet bei anderen Phrasen | *How sure before typing* höher stellen oder eine zweite Phrase als Gegenbeispiel trainieren |
+| App oder Link öffnen | Kalender, Karten, WhatsApp aus der Liste, oder eine Webadresse |
+| Anrufen | Nummer eintragen. iOS fragt vor dem Wählen nach |
+| Taschenlampe | an und aus |
+| Kurzbefehl starten | alles, was die Kurzbefehle-App kann |
 
-## Später ausbauen
+Für **Kurzbefehl starten** legst du in der Kurzbefehle-App erst den Kurzbefehl an und trägst dann genau seinen Namen
+ein. Nützlich sind zum Beispiel:
 
-*Edit list…* im Trainings-Tab, eine Phrase pro Zeile. Phrasen mit unterschiedlicher Silbenzahl lassen sich am besten unterscheiden:
+| Satz | Was der Kurzbefehl tun soll |
+|---|---|
+| Nächstes Lied | zum nächsten Titel springen |
+| Musik pausieren | Wiedergabe oder Pause |
+| Mach das Handy leise | Lautstärke auf 0 % |
+| Stell einen Timer auf zehn Minuten | Timer starten |
+| Bitte nicht stören | Fokus einschalten |
 
-```
-Spiele Lieblingssongs auf Spotify => {spotify:liked}
-neue Zeile => {enter}
-nein vielen Dank
-```
+Die passende Aktion findest du dort über die Suche. Wie sie genau heißt, hängt von der iOS-Version ab.
 
-Der Prozentwert im Trainings-Tab ist eher zu optimistisch, weil er nur deine eigenen Aufnahmen miteinander vergleicht. Mehr Runden an verschiedenen Tagen helfen am meisten.
+Mit **Danach zurück zu SilentPods** hört die App nach dem Kurzbefehl gleich weiter zu.
 
-Trainingsdaten und Einstellungen liegen nur auf deinem PC in `%APPDATA%\SilentPods` und gehören nicht in dieses Repo.
+Nimm nicht zu viele auf einmal dazu. Sätze mit unterschiedlich vielen Silben lassen sich am besten unterscheiden.
+
+## Gut zu wissen
+
+- **Spotify:** Der Startbefehl öffnet deine Lieblingssongs. Auf Play musst du wahrscheinlich selbst tippen, denn
+  Spotify bietet dafür keinen offiziellen Weg.
+- **Deine Aufnahmen** bleiben auf dem iPhone.

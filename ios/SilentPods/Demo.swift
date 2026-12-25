@@ -65,8 +65,8 @@ enum Demo {
                                 action: CommandAction(kind: .link, value: "calshow://")))
         _ = engine.save(Command(phrase: "Ton aus", action: CommandAction(kind: .shortcut, value: "Stumm schalten")))
         var motion = FakeMotion()
-        func play(_ samples: [Sample]) { samples.forEach { engine.receive($0, bud: "right") } }
-        func record(_ word: String, _ shape: FakeMotion.Shape?, times: Int) {
+        @MainActor func play(_ samples: [Sample]) { for s in samples { engine.receive(s, bud: "right") } }
+        @MainActor func record(_ word: String, _ shape: FakeMotion.Shape?, times: Int) {
             engine.chosenWord = word
             for _ in 0..<times {
                 play(motion.samples(rest: 1))
