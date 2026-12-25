@@ -2,7 +2,7 @@
 
 ## 1. App aufspielen
 
-1. Die neue `SilentPods.ipa` in Sideloadly ziehen und mit **derselben Apple-ID wie beim ersten Mal** auf *Start*
+1. Die neue `SilentPods-2.0.ipa` in Sideloadly ziehen und mit **derselben Apple-ID wie beim ersten Mal** auf *Start*
    klicken. Sie ersetzt die alte App. iPhone per Kabel verbinden.
 2. SilentPods öffnen und *Bewegung* erlauben. Einen AirPod einsetzen, oben steht dann „Rechter AirPod verbunden“.
 
