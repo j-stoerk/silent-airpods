@@ -19,7 +19,7 @@ concurrency:
 jobs:
   recognizer:
     name: Test the recognizer against the Python version
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
@@ -31,7 +31,7 @@ jobs:
 
   app:
     name: Test the app in the simulator
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     permissions:
       contents: write
@@ -43,20 +43,20 @@ jobs:
         run: |
           xcodegen generate
           xcodebuild test -project SilentPods.xcodeproj -scheme SilentPods -derivedDataPath build \
-            -destination 'platform=iOS Simulator,name=iPhone 16' CODE_SIGNING_ALLOWED=NO \
+            -destination 'platform=iOS Simulator,name=iPhone 17' CODE_SIGNING_ALLOWED=NO \
             > test.log 2>&1 || { bash ../.github/report.sh "App" test.log; exit 1; }
           echo "::notice title=App::$(grep -E 'Executed [0-9]+ tests' test.log | tail -n 1)"
       - name: Screenshots with example data
         working-directory: ios
         run: |
-          xcrun simctl boot "iPhone 16" || true
-          xcrun simctl bootstatus "iPhone 16"
-          xcrun simctl install "iPhone 16" build/Build/Products/Debug-iphonesimulator/SilentPods.app
+          xcrun simctl boot "iPhone 17" || true
+          xcrun simctl bootstatus "iPhone 17"
+          xcrun simctl install "iPhone 17" build/Build/Products/Debug-iphonesimulator/SilentPods.app
           mkdir -p ../docs
           for screen in use train commands; do
-            xcrun simctl launch --terminate-running-process "iPhone 16" com.silentpods.bridge -demo $screen
+            xcrun simctl launch --terminate-running-process "iPhone 17" com.silentpods.bridge -demo $screen
             sleep 8
-            xcrun simctl io "iPhone 16" screenshot shot.png
+            xcrun simctl io "iPhone 17" screenshot shot.png
             sips -Z 1000 shot.png --out ../docs/$screen.png > /dev/null
           done
       - name: Keep the screenshots (work branch only)
@@ -69,7 +69,7 @@ jobs:
 
   ipa:
     name: Build SilentPods.ipa
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
