@@ -1,59 +1,117 @@
 name: Build iPhone app
 
-# Only on demand (Actions tab > Build iPhone app > Run workflow), so a push never publishes a release by itself.
+# Every change to the app is tested and built; the finished SilentPods.ipa is attached to the run ("Artifacts").
+# Only a manual start (Actions tab > Build iPhone app > Run workflow) also publishes it as a release.
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "ios/**"
+      - ".github/workflows/build-iphone-app.yml"
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build:
+  recognizer:
+    name: Test the recognizer against the Python version
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: swift test
+        working-directory: ios/SilentCore
+        run: |
+          swift test > ../test.log 2>&1 || { bash ../../.github/report.sh "Recognizer" ../test.log; exit 1; }
+          echo "::notice title=Recognizer::$(grep -E 'Executed [0-9]+ tests' ../test.log | tail -n 1)"
+
+  app:
+    name: Test the app in the simulator
+    runs-on: macos-15
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - name: Test
+        working-directory: ios
+        run: |
+          xcodegen generate
+          xcodebuild test -project SilentPods.xcodeproj -scheme SilentPods -derivedDataPath build \
+            -destination 'platform=iOS Simulator,name=iPhone 16' CODE_SIGNING_ALLOWED=NO \
+            > test.log 2>&1 || { bash ../.github/report.sh "App" test.log; exit 1; }
+          echo "::notice title=App::$(grep -E 'Executed [0-9]+ tests' test.log | tail -n 1)"
+      - name: Screenshots with example data
+        working-directory: ios
+        run: |
+          xcrun simctl boot "iPhone 16" || true
+          xcrun simctl bootstatus "iPhone 16"
+          xcrun simctl install "iPhone 16" build/Build/Products/Debug-iphonesimulator/SilentPods.app
+          mkdir -p ../docs
+          for screen in use train commands; do
+            xcrun simctl launch --terminate-running-process "iPhone 16" com.silentpods.bridge -demo $screen
+            sleep 8
+            xcrun simctl io "iPhone 16" screenshot shot.png
+            sips -Z 1000 shot.png --out ../docs/$screen.png > /dev/null
+          done
+      - name: Keep the screenshots (work branch only)
+        if: github.ref == 'refs/heads/iphone-app'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/*.png
+          git diff --cached --quiet || { git commit -qm "Update screenshots"; git push -q; }
+
+  ipa:
+    name: Build SilentPods.ipa
     runs-on: macos-15
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install XcodeGen
-        run: brew install xcodegen
-
-      - name: Generate Xcode project
-        working-directory: ios
-        run: xcodegen generate
-
+      - run: brew install xcodegen
       - name: Build (unsigned; Sideloadly signs it with your Apple ID)
         working-directory: ios
         run: |
-          xcodebuild \
-            -project SilentPods.xcodeproj \
-            -scheme SilentPods \
-            -configuration Release \
-            -sdk iphoneos \
-            -destination 'generic/platform=iOS' \
-            -derivedDataPath build \
+          xcodegen generate
+          xcodebuild build -project SilentPods.xcodeproj -scheme SilentPods -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build > build.log 2>&1 || { grep -E "error:|warning: .*Swift" build.log | head -60; tail -n 40 build.log; exit 1; }
-          tail -n 5 build.log
-
+            > build.log 2>&1 || { bash ../.github/report.sh "Build" build.log; exit 1; }
       - name: Package SilentPods.ipa
         working-directory: ios
         run: |
-          rm -rf Payload SilentPods.ipa
           mkdir Payload
           cp -R build/Build/Products/Release-iphoneos/SilentPods.app Payload/
           zip -qry SilentPods.ipa Payload
-          ls -la SilentPods.ipa
-
-      - uses: actions/upload-artifact@v4
+          test -d Payload/SilentPods.app/Metadata.appintents
+          version=$(plutil -extract CFBundleShortVersionString raw Payload/SilentPods.app/Info.plist)
+          echo "::notice title=SilentPods.ipa::version $version, $(stat -f %z SilentPods.ipa) bytes, sha256 $(shasum -a 256 SilentPods.ipa | cut -d' ' -f1)"
+      - uses: actions/upload-artifact@v7
         with:
-          name: SilentPods-ipa
           path: ios/SilentPods.ipa
+          archive: false
 
-      - name: Publish to the "latest" release
-        env:
+  release:
+    name: Publish to the "latest" release
+    if: github.event_name == 'workflow_dispatch'
+    needs: [recognizer, app, ipa]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: SilentPods.ipa
+      - env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           gh release view latest >/dev/null 2>&1 || \
             gh release create latest --title "SilentPods iPhone app (latest build)" \
               --notes "Install SilentPods.ipa with Sideloadly. See README.md."
-          gh release upload latest ios/SilentPods.ipa --clobber
+          gh release upload latest SilentPods.ipa --clobber

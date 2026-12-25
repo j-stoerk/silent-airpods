@@ -1,20 +1,24 @@
 name: SilentPods
 options:
   bundleIdPrefix: com.silentpods
+  developmentLanguage: de
   deploymentTarget:
-    iOS: "15.0"
+    iOS: "17.0"
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.1"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "2"
 targets:
   SilentPods:
     type: application
     platform: iOS
     sources:
       - SilentPods
-    scheme: {}
+      - SilentCore/Sources/SilentCore
+    scheme:
+      testTargets:
+        - SilentPodsTests
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.silentpods.bridge
@@ -24,15 +28,28 @@ targets:
       path: SilentPods/Info.plist
       properties:
         CFBundleDisplayName: SilentPods
+        CFBundleDevelopmentRegion: de
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UIRequiresFullScreen: true
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
-        NSMotionUsageDescription: SilentPods reads the motion sensor in your AirPods to recognise words you mouth silently.
-        NSLocalNetworkUsageDescription: SilentPods sends AirPods motion to the SilentPods program on your PC over your Wi-Fi.
-        NSBonjourServices:
-          - _silentpods._udp
+        NSMotionUsageDescription: SilentPods liest den Bewegungssensor deiner AirPods, um lautlos gesprochene Befehle zu erkennen. Die Daten bleiben auf dem iPhone.
+        # A folder in the Files app and in iTunes file sharing: put a takes.json there to import recordings.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
         CFBundleURLTypes:
           - CFBundleURLName: com.silentpods.bridge
             CFBundleURLSchemes:
               - silentpods
+  SilentPodsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - SilentPodsTests
+    dependencies:
+      - target: SilentPods
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
