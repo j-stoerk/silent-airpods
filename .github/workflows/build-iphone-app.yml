@@ -1,10 +1,12 @@
 name: Build iPhone app
 
-# Every change to the app is tested and built; the finished SilentPods-<version>.ipa is attached to the run ("Artifacts").
+# Every change to the app is tested and built on a work branch before it goes to main;
+# the finished SilentPods-<version>.ipa is attached to the run ("Artifacts").
 # Only a manual start (Actions tab > Build iPhone app > Run workflow) also publishes it as a release.
 on:
   workflow_dispatch:
   push:
+    branches-ignore: [main]
     paths:
       - "ios/**"
       - ".github/workflows/build-iphone-app.yml"

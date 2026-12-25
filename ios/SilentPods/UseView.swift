@@ -65,6 +65,11 @@ struct UseView: View {
                     .foregroundStyle(outcome.accepted ? Color.green : Color.secondary)
             }
             Text(outcome.detail).font(.subheadline).foregroundStyle(.secondary)
+            if let suggestion = outcome.suggestion, !outcome.corrected {
+                Button("Ja, ausführen") { engine.confirm() }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityHint(suggestion.phrase)
+            }
             if outcome.corrected {
                 Text("Gemerkt und dazugelernt.").font(.subheadline)
             } else {

@@ -99,12 +99,21 @@ final class RecognizerTests: XCTestCase {
         XCTAssertNil(Model(golden.takes.filter { $0.word == noneWord }))
     }
 
-    func testImplausibleLengthIsNoticed() throws {
+    func testWhatAGuessLeadsTo() throws {
         let model = try XCTUnwrap(Model(golden.takes))
-        let take = golden.takes[0]
-        XCTAssertTrue(model.plausibleLength(take.word, take.duration))
-        XCTAssertFalse(model.plausibleLength(take.word, take.duration * 3))
-        XCTAssertFalse(model.plausibleLength(take.word, take.duration / 3))
+        let usual = golden.takes[0].duration
+        func verdict(_ word: String, _ accepted: Bool, _ seconds: Double, handsFree: Bool) -> Model.Verdict {
+            model.verdict(Prediction(word: word, confidence: 0.56, runnerUp: nil, accepted: accepted),
+                          seconds: seconds, handsFree: handsFree)
+        }
+        let phrase = golden.takes[0].word
+        XCTAssertEqual(verdict(phrase, true, usual, handsFree: true), .run)
+        XCTAssertEqual(verdict(phrase, true, usual * 1.6, handsFree: true), .run)
+        XCTAssertEqual(verdict(phrase, true, usual * 4, handsFree: true), .tooLong)
+        XCTAssertEqual(verdict(phrase, true, usual / 4, handsFree: true), .tooShort)
+        XCTAssertEqual(verdict(phrase, true, usual * 4, handsFree: false), .run)
+        XCTAssertEqual(verdict(phrase, false, usual, handsFree: false), .unsure)
+        XCTAssertEqual(verdict(noneWord, false, usual, handsFree: true), .quiet)
     }
 }
 

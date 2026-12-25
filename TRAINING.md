@@ -2,7 +2,7 @@
 
 ## 1. App aufspielen
 
-1. Die neue `SilentPods-2.0.ipa` in Sideloadly ziehen und mit **derselben Apple-ID wie beim ersten Mal** auf *Start*
+1. Die neue `SilentPods-<Version>.ipa` in Sideloadly ziehen und mit **derselben Apple-ID wie beim ersten Mal** auf *Start*
    klicken. Sie ersetzt die alte App. iPhone per Kabel verbinden.
 2. SilentPods öffnen und *Bewegung* erlauben. Einen AirPod einsetzen, oben steht dann „Rechter AirPod verbunden“.
 
@@ -30,6 +30,7 @@ Die App wechselt selbst ab, bis jeder Satz 10 Aufnahmen hat. Darunter steht, wie
 - **Knopf halten**, Satz lautlos sprechen, loslassen. Das ist am zuverlässigsten.
 - **Schalter „Sprachfunktion“**: hört ohne Knopf zu, solange die App offen ist. Nach dem Einschalten zwei Sekunden
   stillhalten.
+- War sie sich nicht sicher, steht dort warum. Mit **Ja, ausführen** startest du den Befehl trotzdem.
 - Lag sie daneben, tippe auf **Das war etwas anderes**. Der Versuch wird zur Trainingsaufnahme.
 
 Gut ist es, wenn 8 von 10 Versuchen klappen und bei 10 anderen Sätzen höchstens einmal etwas startet.

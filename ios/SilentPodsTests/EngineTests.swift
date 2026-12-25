@@ -66,6 +66,36 @@ final class EngineTests: XCTestCase {
         XCTAssertEqual(engine.outcome?.accepted, true)
     }
 
+    func testAnUnsureGuessCanBeConfirmed() async {
+        await train()
+        let phrase = engine.commands[0].phrase
+        let take = Take(word: "", loc: "right", samples: engine.takes[0].samples)
+        let guess = Prediction(word: phrase, confidence: 0.56, runnerUp: nil, accepted: true)
+        engine.react(to: guess, .tooLong, take, .handsFree)
+        await settle()
+        XCTAssertTrue(started.isEmpty)
+        XCTAssertEqual(engine.outcome?.detail,
+                       "56 % sicher, aber viel länger als im Training. Deshalb nicht ausgeführt.")
+        engine.confirm()
+        engine.confirm()
+        await settle()
+        XCTAssertEqual(started.count, 1)
+        XCTAssertEqual(engine.count(phrase), 11)
+        XCTAssertEqual(engine.outcome?.accepted, true)
+    }
+
+    func testACommandWithoutAnActionSaysSo() async {
+        await train()
+        var command = engine.commands[0]
+        command.action = CommandAction(kind: .show)
+        XCTAssertNil(engine.save(command))
+        await engine.training?.value
+        mouth(FakeMotion.spotify)
+        await settle()
+        XCTAssertTrue(started.isEmpty)
+        XCTAssertEqual(engine.outcome?.detail.contains("keine Aktion eingestellt"), true)
+    }
+
     func testClosedMouthAndOtherMovementsStartNothing() async {
         await train()
         mouth(nil)

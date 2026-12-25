@@ -312,7 +312,7 @@ struct Model: Sendable {
         self.pairs = pairs
         durations = Dictionary(grouping: usable.map { $0.0 }, by: { $0.word }).mapValues { takes in
             let d = takes.map { $0.duration }
-            return (0.6 * d.min()!)...(1.4 * d.max()!)
+            return (0.5 * d.min()!)...(2 * d.max()!)
         }
     }
 
@@ -323,9 +323,16 @@ struct Model: Sendable {
                       energy: q.reduce(0) { $0 + $1 * $1 }, threshold: threshold)
     }
 
-    /// Stretching hides how long a take was, so hands-free listening also checks that the length is plausible.
-    func plausibleLength(_ word: String, _ seconds: Double) -> Bool {
-        durations[word]?.contains(seconds) ?? false
+    enum Verdict: Equatable, Sendable { case run, unsure, quiet, tooShort, tooLong }
+
+    /// Whether a guess is good enough to start something. Stretching hides how long a take was, so hands-free
+    /// listening also wants a length that is not far from the training. With the button you decide the length.
+    func verdict(_ guess: Prediction, seconds: Double, handsFree: Bool) -> Verdict {
+        if guess.word == noneWord { return .quiet }
+        guard guess.accepted else { return .unsure }
+        guard handsFree, let usual = durations[guess.word] else { return .run }
+        if seconds < usual.lowerBound { return .tooShort }
+        return seconds > usual.upperBound ? .tooLong : .run
     }
 
     struct Score: Equatable, Sendable {

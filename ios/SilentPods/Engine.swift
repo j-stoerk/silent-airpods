@@ -12,6 +12,8 @@ final class Engine: ObservableObject {
         var title: String
         var detail: String
         var accepted: Bool
+        /// Not started, but this is what it probably was.
+        var suggestion: Command?
         var corrected = false
     }
 
@@ -238,27 +240,55 @@ final class Engine: ObservableObject {
                               accepted: false)
             return
         }
+        react(to: guess, model.verdict(guess, seconds: take.duration, handsFree: source == .handsFree), take, source)
+    }
+
+    /// Runs the recognised command, or says why not and offers to run it anyway.
+    func react(to guess: Prediction, _ verdict: Model.Verdict, _ take: Take, _ source: Segmenter.Source) {
         let percent = "\(Int((guess.confidence * 100).rounded())) % sicher"
-        let plausible = source == .button || model.plausibleLength(guess.word, take.duration)
-        guard guess.accepted, plausible, let command = commands.first(where: { $0.phrase == guess.word }) else {
-            let quiet = guess.word == noneWord
-            outcome = Outcome(take: take, title: quiet ? "Kein Befehl" : "Nicht sicher",
-                              detail: quiet ? percent : "Vielleicht „\(guess.word)“, \(percent)", accepted: false)
-            if source == .button { UINotificationFeedbackGenerator().notificationOccurred(.warning) }
+        let command = commands.first { $0.phrase == guess.word }
+        if verdict == .run, let command {
+            outcome = Outcome(take: take, title: command.phrase, detail: percent, accepted: true)
+            start(command)
             return
         }
-        outcome = Outcome(take: take, title: command.phrase, detail: percent, accepted: true)
+        let detail = switch verdict {
+        case .quiet: percent
+        case .tooShort: "\(percent), aber viel kürzer als im Training. Deshalb nicht ausgeführt."
+        case .tooLong: "\(percent), aber viel länger als im Training. Deshalb nicht ausgeführt."
+        case .unsure, .run: "Nur \(percent). Ausgeführt wird ab \(Int(Model.threshold * 100)) %."
+        }
+        outcome = Outcome(take: take, title: command.map { "„\($0.phrase)“?" } ?? "Kein Befehl", detail: detail,
+                          accepted: false, suggestion: command)
+        if source == .button { UINotificationFeedbackGenerator().notificationOccurred(.warning) }
+    }
+
+    /// "Ja, ausführen": the guess was right. Runs it and keeps the attempt as a training take.
+    func confirm() {
+        guard let command = outcome?.suggestion else { return }
+        outcome?.suggestion = nil
+        outcome?.title = command.phrase
+        outcome?.accepted = true
+        correct(to: command.phrase)
+        start(command)
+    }
+
+    private func start(_ command: Command) {
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         ignoreUntil = Date().addingTimeInterval(1.5)
         stopListeningOnce()
-        run(command)
-    }
-
-    private func run(_ command: Command) {
+        let recognised = outcome?.detail ?? ""
+        guard command.action.kind != .show else {
+            outcome?.detail = "Erkannt, aber für diesen Befehl ist keine Aktion eingestellt. Das geht unter „Befehle“."
+            return
+        }
         Task {
-            guard let problem = await runner(command.action) else { return }
-            outcome?.detail = problem
-            outcome?.accepted = false
+            if let problem = await runner(command.action) {
+                outcome?.detail = problem
+                outcome?.accepted = false
+            } else {
+                outcome?.detail = "\(recognised) · \(command.action.summary)"
+            }
         }
     }
 

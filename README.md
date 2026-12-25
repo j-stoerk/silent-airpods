@@ -37,7 +37,7 @@ AirPod ──Bluetooth──► SilentPods auf dem iPhone: erkennen ──► Ap
 | `pc` | Frühere Windows-Version. Die Swift-Erkennung wird gegen sie geprüft (`tools/make_fixtures.py`) |
 
 Die Erkennung vergleicht jede Aufnahme mit allen Trainingsaufnahmen (DTW), die drei ähnlichsten stimmen ab. Jede
-Änderung wird auf GitHub getestet und gebaut. Die fertige `SilentPods-2.0.ipa` hängt am jeweiligen Lauf unter *Actions*.
+Änderung wird auf GitHub getestet und gebaut. Die fertige `SilentPods-<Version>.ipa` hängt am jeweiligen Lauf unter *Actions*.
 
 ## Dank
 
